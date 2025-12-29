@@ -851,65 +851,326 @@ def create_analysis_diagrams(results, params):
     plt.tight_layout()
     return fig
 
-# Menu Home dengan tema Blue Sky
+# Menu Home dengan tema Blue Sky - VERSI YANG DIPERBAIKI
 def show_home():
     st.markdown('<div class="blue-gradient-header"><h1>🛣️ Deteksi Kerusakan Jalan</h1></div>', unsafe_allow_html=True)
     
-    col1, col2 = st.columns([2, 1])
+    # Hero section dengan gradient
+    hero_html = """
+    <div style="
+        background: linear-gradient(135deg, #4da6ff 0%, #0073e6 100%);
+        padding: 30px;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 8px 16px rgba(77, 166, 255, 0.3);
+    ">
+        <h1 style="color: white; margin-bottom: 10px;">Sistem Deteksi Kerusakan Jalan Cerdas</h1>
+        <p style="font-size: 18px; opacity: 0.9; margin-bottom: 0;">
+            Menggunakan teknologi <strong>Computer Vision</strong> dan <strong>Image Processing</strong> untuk mendeteksi 
+            kerusakan jalan secara otomatis dengan akurasi tinggi
+        </p>
+    </div>
+    """
+    st.markdown(hero_html, unsafe_allow_html=True)
+    
+    # 3 Kolom fitur utama
+    st.subheader("🎯 Fitur Utama")
+    col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("""
-        <div class="custom-card">
-            <h2 style="color:#003366;">🚀 Sistem Deteksi Kerusakan Jalan Cerdas</h2>
-            
-            <p style="color:#003366;">Aplikasi ini menggunakan teknologi <strong>Computer Vision</strong> dan <strong>Image Processing</strong> 
-            untuk mendeteksi dan mengklasifikasikan kerusakan jalan secara otomatis.</p>
-            
-            <h3 style="color:#0073e6;">🎯 Fitur Utama:</h3>
-            
-            <ul style="color:#003366;">
-                <li><strong>Deteksi Multi-Jenis Kerusakan</strong>: Retakan, lubang, dan kerusakan permukaan jalan</li>
-                <li><strong>Klasifikasi Tingkat Keparahan</strong>: Ringan, Sedang, Berat dengan threshold yang bisa disesuaikan</li>
-                <li><strong>Parameter Lengkap Setiap Pipeline</strong>: Slider untuk setiap tahap pemrosesan</li>
-                <li><strong>Visualisasi Interaktif</strong>: Heatmap, overlay, dan grafik analitik</li>
-                <li><strong>Batch Processing</strong>: Analisis multiple gambar sekaligus</li>
-                <li><strong>Diagram Analisis</strong>: 6 jenis diagram untuk analisis mendalam</li>
+        feature_html = """
+        <div class="custom-card" style="height: 100%;">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <span style="font-size: 40px;">🔍</span>
+            </div>
+            <h4 style="color: #0073e6; text-align: center;">Deteksi Multi-Jenis</h4>
+            <ul style="color: #003366;">
+                <li>Retakan halus & besar</li>
+                <li>Lubang kecil & besar</li>
+                <li>Kerusakan permukaan</li>
+                <li>Berbagai tekstur jalan</li>
             </ul>
-            
-            <h3 style="color:#0073e6;">📊 Diagram Analisis yang Tersedia:</h3>
-            
-            <ol style="color:#003366;">
-                <li><strong>Distribusi Area Jalan</strong> - Pie chart area kerusakan vs area baik</li>
-                <li><strong>Skala Keparahan</strong> - Posisi kerusakan dalam kategori</li>
-                <li><strong>Parameter Setting</strong> - Visualisasi parameter yang digunakan</li>
-                <li><strong>Distribusi Kontur</strong> - Histogram ukuran kontur</li>
-                <li><strong>Rentang Kategori</strong> - Perbandingan rentang severity</li>
-                <li><strong>Processing Metrics</strong> - Metrik pemrosesan gambar</li>
-            </ol>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    with col2:
-        # Contoh diagram dengan theme Blue Sky
-        demo_html = """
-        <div class="custom-card" style="text-align:center; padding:60px 20px;">
-            <h3 style="color:#0073e6;">📈 Diagram Analisis</h3>
-            <p style="color:#0066cc;">6 jenis diagram untuk analisis hasil</p>
-            <div style="background:linear-gradient(135deg, #4da6ff 0%, #80bfff 100%); 
-                        height:100px; border-radius:10px; margin:20px 0;"></div>
         </div>
         """
-        st.markdown(demo_html, unsafe_allow_html=True)
-        
-        st.info("""
-        **Diagram yang dihasilkan:**
-        - Pie chart distribusi area
-        - Bar chart severity indicator  
-        - Parameter impact chart
-        - Histogram kontur
-        - Severity comparison
-        - Processing metrics
-        """)
+        st.markdown(feature_html, unsafe_allow_html=True)
+    
+    with col2:
+        feature_html = """
+        <div class="custom-card" style="height: 100%;">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <span style="font-size: 40px;">📊</span>
+            </div>
+            <h4 style="color: #0073e6; text-align: center;">Analisis Lengkap</h4>
+            <ul style="color: #003366;">
+                <li>Klasifikasi tingkat keparahan</li>
+                <li>6 jenis diagram analisis</li>
+                <li>Parameter lengkap setiap pipeline</li>
+                <li>Batch processing</li>
+            </ul>
+        </div>
+        """
+        st.markdown(feature_html, unsafe_allow_html=True)
+    
+    with col3:
+        feature_html = """
+        <div class="custom-card" style="height: 100%;">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <span style="font-size: 40px;">⚙️</span>
+            </div>
+            <h4 style="color: #0073e6; text-align: center;">Kontrol Penuh</h4>
+            <ul style="color: #003366;">
+                <li>Preset untuk target spesifik</li>
+                <li>Slider parameter lengkap</li>
+                <li>Visualisasi setiap tahap</li>
+                <li>Ekspor hasil lengkap</li>
+            </ul>
+        </div>
+        """
+        st.markdown(feature_html, unsafe_allow_html=True)
+    
+    # Diagram analisis dengan preview visual
+    st.subheader("📈 Diagram Analisis yang Dihasilkan")
+    
+    diagram_cols = st.columns(3)
+    
+    diagram_data = [
+        {
+            "title": "Pie Chart Distribusi",
+            "desc": "Area kerusakan vs area baik",
+            "color": "#4da6ff",
+            "icon": "📊"
+        },
+        {
+            "title": "Skala Keparahan",
+            "desc": "Posisi dalam kategori Ringan-Sedang-Berat",
+            "color": "#3399ff",
+            "icon": "📈"
+        },
+        {
+            "title": "Parameter Impact",
+            "desc": "Visualisasi parameter yang digunakan",
+            "color": "#0073e6",
+            "icon": "🎛️"
+        },
+        {
+            "title": "Distribusi Kontur",
+            "desc": "Histogram ukuran kontur yang terdeteksi",
+            "color": "#4da6ff",
+            "icon": "📏"
+        },
+        {
+            "title": "Rentang Kategori",
+            "desc": "Perbandingan rentang severity",
+            "color": "#3399ff",
+            "icon": "📋"
+        },
+        {
+            "title": "Processing Metrics",
+            "desc": "Metrik pemrosesan gambar",
+            "color": "#0073e6",
+            "icon": "⚡"
+        }
+    ]
+    
+    for i, diagram in enumerate(diagram_data):
+        col = diagram_cols[i % 3]
+        with col:
+            diagram_html = f"""
+            <div class="custom-card" style="margin-bottom: 15px; border-left: 5px solid {diagram['color']};">
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 24px; margin-right: 10px;">{diagram['icon']}</span>
+                    <h4 style="color: #003366; margin: 0;">{diagram['title']}</h4>
+                </div>
+                <p style="color: #0066cc; margin: 0; font-size: 14px;">{diagram['desc']}</p>
+            </div>
+            """
+            st.markdown(diagram_html, unsafe_allow_html=True)
+    
+    # Panduan Cepat dengan layout yang lebih menarik
+    st.subheader("🚀 Panduan Cepat")
+    
+    guide_cols = st.columns(2)
+    
+    with guide_cols[0]:
+        guide_html = """
+        <div class="custom-card">
+            <h4 style="color: #0073e6;">📥 Upload Gambar</h4>
+            <ol style="color: #003366;">
+                <li>Klik menu <strong>Detection</strong> di sidebar</li>
+                <li>Upload gambar jalan (JPG, PNG, BMP)</li>
+                <li>Gambar akan diproses secara otomatis</li>
+                <li>Hasil langsung ditampilkan real-time</li>
+            </ol>
+        </div>
+        """
+        st.markdown(guide_html, unsafe_allow_html=True)
+    
+    with guide_cols[1]:
+        guide_html = """
+        <div class="custom-card">
+            <h4 style="color: #0073e6;">⚙️ Optimasi Parameter</h4>
+            <ol style="color: #003366;">
+                <li>Gunakan <strong>Quick Presets</strong> di sidebar</li>
+                <li>Atur parameter spesifik di setiap expander</li>
+                <li>Perhatikan hasil di setiap tahap pipeline</li>
+                <li>Download hasil untuk laporan</li>
+            </ol>
+        </div>
+        """
+        st.markdown(guide_html, unsafe_allow_html=True)
+    
+    # Preset yang tersedia
+    st.subheader("🎯 Preset yang Tersedia")
+    
+    preset_data = [
+        {
+            "name": "Retakan Halus",
+            "desc": "Optimal untuk retakan kecil dan halus",
+            "icon": "🕸️",
+            "tip": "Gunakan untuk jalan aspal dengan retakan mikro"
+        },
+        {
+            "name": "Lubang Kecil",
+            "desc": "Deteksi lubang dengan area kecil",
+            "icon": "🕳️",
+            "tip": "Cocok untuk pothole dengan diameter < 30cm"
+        },
+        {
+            "name": "Lubang Besar",
+            "desc": "Fokus pada kerusakan area besar",
+            "icon": "🚧",
+            "tip": "Untuk kerusakan struktural yang signifikan"
+        },
+        {
+            "name": "Kerusakan Permukaan",
+            "desc": "Deteksi kerusakan tekstur permukaan",
+            "icon": "🏚️",
+            "tip": "Untuk aus permukaan dan weathering"
+        }
+    ]
+    
+    preset_cols = st.columns(4)
+    
+    for i, preset in enumerate(preset_data):
+        with preset_cols[i]:
+            preset_html = f"""
+            <div class="custom-card" style="text-align: center; height: 100%;">
+                <div style="font-size: 30px; margin-bottom: 10px;">{preset['icon']}</div>
+                <h5 style="color: #0073e6; margin-bottom: 5px;">{preset['name']}</h5>
+                <p style="color: #003366; font-size: 12px; margin-bottom: 8px;">{preset['desc']}</p>
+                <div style="
+                    background: rgba(77, 166, 255, 0.1);
+                    padding: 5px;
+                    border-radius: 5px;
+                    border-left: 3px solid #4da6ff;
+                ">
+                    <p style="color: #0066cc; font-size: 11px; margin: 0;">💡 {preset['tip']}</p>
+                </div>
+            </div>
+            """
+            st.markdown(preset_html, unsafe_allow_html=True)
+    
+    # Call to Action
+    st.markdown("---")
+    
+    cta_html = """
+    <div style="
+        background: linear-gradient(135deg, #e6f2ff 0%, #cce6ff 100%);
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #4da6ff;
+        text-align: center;
+        margin-top: 30px;
+    ">
+        <h3 style="color: #003366; margin-bottom: 10px;">🚀 Siap Memulai Deteksi?</h3>
+        <p style="color: #0066cc; margin-bottom: 20px;">
+            Pilih menu <strong>"Detection"</strong> di sidebar untuk mulai menganalisis gambar jalan
+        </p>
+        <div style="
+            display: inline-block;
+            background: linear-gradient(135deg, #4da6ff 0%, #0073e6 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+        ">
+            🔍 Mulai Deteksi
+        </div>
+    </div>
+    """
+    st.markdown(cta_html, unsafe_allow_html=True)
+    
+    # Informasi Teknis
+    with st.expander("ℹ️ Informasi Teknis", expanded=False):
+        tech_info = """
+        <div class="custom-card">
+            <h4 style="color: #0073e6;">Teknologi yang Digunakan</h4>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                <div style="
+                    background: rgba(77, 166, 255, 0.1);
+                    padding: 10px;
+                    border-radius: 8px;
+                    border-left: 4px solid #4da6ff;
+                ">
+                    <strong style="color: #003366;">Computer Vision</strong>
+                    <p style="color: #0066cc; margin: 5px 0 0 0; font-size: 13px;">
+                        OpenCV untuk processing gambar dan deteksi objek
+                    </p>
+                </div>
+                
+                <div style="
+                    background: rgba(77, 166, 255, 0.1);
+                    padding: 10px;
+                    border-radius: 8px;
+                    border-left: 4px solid #3399ff;
+                ">
+                    <strong style="color: #003366;">Image Processing</strong>
+                    <p style="color: #0066cc; margin: 5px 0 0 0; font-size: 13px;">
+                        Adaptive thresholding, morphology, edge detection
+                    </p>
+                </div>
+                
+                <div style="
+                    background: rgba(77, 166, 255, 0.1);
+                    padding: 10px;
+                    border-radius: 8px;
+                    border-left: 4px solid #0073e6;
+                ">
+                    <strong style="color: #003366;">Data Visualization</strong>
+                    <p style="color: #0066cc; margin: 5px 0 0 0; font-size: 13px;">
+                        Matplotlib & Plotly untuk diagram dan grafik
+                    </p>
+                </div>
+                
+                <div style="
+                    background: rgba(77, 166, 255, 0.1);
+                    padding: 10px;
+                    border-radius: 8px;
+                    border-left: 4px solid #4da6ff;
+                ">
+                    <strong style="color: #003366;">Web Interface</strong>
+                    <p style="color: #0066cc; margin: 5px 0 0 0; font-size: 13px;">
+                        Streamlit untuk antarmuka interaktif
+                    </p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #cce6ff;">
+                <p style="color: #003366; margin: 0;">
+                    <strong>Spesifikasi Rekomendasi:</strong><br>
+                    • CPU: 2+ cores<br>
+                    • RAM: 4GB+<br>
+                    • Browser: Chrome/Firefox terbaru<br>
+                    • Koneksi: Stabil untuk upload gambar
+                </p>
+            </div>
+        </div>
+        """
+        st.markdown(tech_info, unsafe_allow_html=True)
 
 # Fungsi untuk membuat sidebar parameter dengan tema Blue Sky
 def create_sidebar_params():
