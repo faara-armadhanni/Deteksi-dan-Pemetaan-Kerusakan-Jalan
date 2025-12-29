@@ -868,7 +868,7 @@ def show_home():
     ">
         <h1 style="color: white; margin-bottom: 10px;">Sistem Deteksi Kerusakan Jalan Cerdas</h1>
         <p style="font-size: 18px; opacity: 0.9; margin-bottom: 0;">
-            Menggunakan teknologi <strong>Computer Vision</strong> dan <strong>Image Processing</strong> untuk mendeteksi 
+            Menggunakan teknologi <strong>Image Processing</strong> untuk mendeteksi 
             kerusakan jalan secara otomatis dengan akurasi tinggi
         </p>
     </div>
